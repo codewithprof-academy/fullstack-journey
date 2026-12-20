@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live CSS Style Studio · Week 03 Demo D2</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #F7F9FC;
+      color: #172235;
+      line-height: 1.5;
+    }
+    header {
+      background: #092448;
+      color: #fff;
+      padding: .85rem 1.25rem;
+      border-bottom: 4px solid #DAA62F;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .65rem;
+    }
+    header h1 { margin: 0 auto 0 0; font-size: 1.1rem; }
+    header button {
+      font: inherit;
+      font-size: .88rem;
+      font-weight: 600;
+      border: 0;
+      border-radius: 6px;
+      padding: .45rem .85rem;
+      cursor: pointer;
+    }
+    #download-btn { background: #DAA62F; color: #092448; }
+    #reset-btn { background: #E8EDF4; color: #092448; }
+    .snippets {
+      background: #fff;
+      border-bottom: 1px solid #DEE5EF;
+      padding: .55rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .45rem;
+    }
+    .snippets span { font-size: .85rem; font-weight: 700; color: #0D2F5F; margin-right: .25rem; }
+    .snippets button {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .8rem;
+      background: #EEF3F8;
+      color: #0D2F5F;
+      border: 1px solid #DEE5EF;
+      border-radius: 5px;
+      padding: .3rem .6rem;
+      cursor: pointer;
+    }
+    .snippets button:hover { background: #E0E8F2; }
+    .grid {
+      max-width: 1240px;
+      margin: 1rem auto 1.25rem;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .panel {
+      background: #fff;
+      border: 1px solid #DEE5EF;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 8px rgba(9, 36, 72, .05);
+    }
+    .panel-head {
+      background: #0D2F5F;
+      color: #fff;
+      padding: .5rem .85rem;
+      font-size: .9rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+    }
+    .panel-head small { color: #FFD773; font-weight: 500; }
+    textarea {
+      width: 100%;
+      min-height: 460px;
+      flex: 1;
+      border: 0;
+      padding: .9rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .92rem;
+      line-height: 1.5;
+      background: #0F1C30;
+      color: #F2F6FC;
+      resize: vertical;
+    }
+    iframe {
+      width: 100%;
+      min-height: 460px;
+      flex: 1;
+      border: 0;
+      background: #fff;
+    }
+    .footer-bar {
+      max-width: 1240px;
+      margin: 0 auto 1.5rem;
+      padding: 0 1rem;
+      font-size: .9rem;
+      color: #63738B;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Week 03 Demo D2 · Live CSS Style Studio</h1>
+    <button type="button" id="reset-btn">Reset Styles</button>
+    <button type="button" id="download-btn">Download styles.css</button>
+  </header>
+
+  <div class="snippets" aria-label="Insert CSS snippets">
+    <span>Insert CSS rule:</span>
+    <button type="button" data-snippet="nav ul {&#10;  list-style: none;&#10;  padding: 0;&#10;  display: flex;&#10;  gap: 10px;&#10;  flex-wrap: wrap;&#10;}">+ Flexbox Nav</button>
+    <button type="button" data-snippet="nav a:hover {&#10;  background-color: #DAA62F;&#10;  color: #092448;&#10;}">+ Hover Effect</button>
+    <button type="button" data-snippet=".card {&#10;  background-color: #FFFFFF;&#10;  border: 1px solid #DEE5EF;&#10;  border-left: 5px solid #197B66;&#10;  border-radius: 10px;&#10;  padding: 18px;&#10;  margin-bottom: 16px;&#10;}">+ Box Model Card</button>
+    <button type="button" data-snippet="table { width: 100%; border-collapse: collapse; }&#10;th, td { border: 1px solid #DEE5EF; padding: 8px; text-align: left; }&#10;th { background-color: #0D2F5F; color: #FFFFFF; }&#10;tbody tr:nth-child(even) { background-color: #F4F7FB; }">+ Zebra Table</button>
+    <button type="button" data-snippet="h1 { color: #197B66; }&#10;h1 { color: #B42318; }">+ Cascade Test</button>
+  </div>
+
+  <div class="grid">
+    <section class="panel">
+      <div class="panel-head">
+        <span>Your CSS Code (styles.css)</span>
+        <small>Remember: use US spelling "color"!</small>
+      </div>
+      <textarea id="editor" spellcheck="false" aria-label="CSS stylesheet editor"></textarea>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <span>Live Styled StudyHub Preview</span>
+        <small>Updates as you type</small>
+      </div>
+      <iframe id="preview" title="Live CSS preview" sandbox=""></iframe>
+    </section>
+  </div>
+
+  <div class="footer-bar">
+    Tip: Save your downloaded <code>styles.css</code> in the same folder as <code>index.html</code>. · <a href="../README.md">Back to Week 03 demos</a>
+  </div>
+
+  <script>
+    const SAMPLE_HTML = `<header>
+  <h1>StudyHub Explorer Page</h1>
+  <p>Edit the CSS on the left to restyle this HTML page!</p>
+  <nav>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#goals">Goals</a></li>
+      <li><a href="#timetable">Timetable</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <section id="about" class="card">
+    <h2>About This Page</h2>
+    <p>HTML builds the <strong>structure</strong>. CSS controls <em>colours, fonts, spacing, and layout</em>.</p>
+  </section>
+  <section id="goals" class="card">
+    <h2>Week 03 CSS Goals</h2>
+    <ol>
+      <li>Pick a readable, high-contrast colour palette.</li>
+      <li>Use padding, border, and margin cleanly.</li>
+      <li>Align navigation links horizontally with Flexbox.</li>
+    </ol>
+  </section>
+  <section id="timetable" class="card">
+    <h2>Study Timetable</h2>
+    <table>
+      <thead><tr><th>Day</th><th>Topic</th></tr></thead>
+      <tbody>
+        <tr><td>Tuesday</td><td>Selectors &amp; Colours</td></tr>
+        <tr><td>Thursday</td><td>Box Model &amp; Flexbox</td></tr>
+        <tr><td>Saturday</td><td>Style My Page Project</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+<footer><p>StudyHub · CodeWithProf Explorers Cohort 1</p></footer>`;
+
+    const STARTER_CSS = `/* Try changing colours, padding, or font sizes below! */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, Arial, sans-serif;
+  line-height: 1.55;
+  background-color: #F7F9FC;
+  color: #172235;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 18px;
+}
+
+header {
+  background-color: #0D2F5F;
+  color: #FFFFFF;
+  padding: 18px 20px;
+  border-radius: 10px;
+  border-bottom: 5px solid #DAA62F;
+  margin-bottom: 16px;
+}
+
+header h1 {
+  margin: 0 0 6px;
+}
+
+nav a {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.card {
+  background-color: #FFFFFF;
+  border: 1px solid #DEE5EF;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.card h2 {
+  margin-top: 0;
+  color: #0D2F5F;
+}
+
+footer {
+  text-align: center;
+  color: #63738B;
+  font-size: 0.9rem;
+}`;
+
+    const editor = document.getElementById("editor");
+    const preview = document.getElementById("preview");
+
+    function update() {
+      preview.srcdoc = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>${editor.value}</style></head><body>${SAMPLE_HTML}</body></html>`;
+    }
+
+    document.querySelectorAll(".snippets button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const snippet = btn.dataset.snippet;
+        editor.value = editor.value.trimEnd() + "\n\n" + snippet + "\n";
+        editor.scrollTop = editor.scrollHeight;
+        update();
+      });
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      editor.value = STARTER_CSS;
+      update();
+    });
+
+    document.getElementById("download-btn").addEventListener("click", () => {
+      const blob = new Blob([editor.value], { type: "text/css;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "styles.css";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    editor.addEventListener("input", update);
+    editor.value = STARTER_CSS;
+    update();
+  </script>
+</body>
+</html>

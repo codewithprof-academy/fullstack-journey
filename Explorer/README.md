@@ -15,5 +15,6 @@ The Explorer track is for ages **9–14**. Choose a week below to find its lesso
 | --- | --- | --- |
 | 01 | Software teams and the internet | [Week 01 guide](Week%2001/README.md) |
 | 02 | HTML: Build your first web page | [Week 02 guide](Week%2002/README.md) |
+| 03 | CSS: Style and design your web page | [Week 03 guide](Week%2003/README.md) |
 
 More weeks will appear here as the cohort progresses. Visit the [cohort home](../README.md) for an overview of the full journey.

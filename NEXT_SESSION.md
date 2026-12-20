@@ -14,28 +14,29 @@ Start with [`AGENTS.md`](AGENTS.md), then inspect the current files before editi
 
 ## Current structure and materials
 
-- [`README.md`](README.md) → [`Explorer/README.md`](Explorer/README.md) → [`Explorer/Week 01/README.md`](Explorer/Week%2001/README.md) and [`Explorer/Week 02/README.md`](Explorer/Week%2002/README.md) provide the main navigation. The root index reserves Weeks 03–16 for future material.
+- [`README.md`](README.md) → [`Explorer/README.md`](Explorer/README.md) → [`Explorer/Week 01/README.md`](Explorer/Week%2001/README.md), [`Explorer/Week 02/README.md`](Explorer/Week%2002/README.md), and [`Explorer/Week 03/README.md`](Explorer/Week%2003/README.md) provide the main navigation. The root index reserves Weeks 04–16 for future material.
 - Week 01 contains a [30-slide PPTX](Explorer/Week%2001/Code_with_Prof_Week_01_Fullstack_Journey.pptx), a [13-page reading PDF](Explorer/Week%2001/Code_with_Prof_Week_01_Student_Reading_Notes.pdf), assignment and project guides, two lab worksheets, and [D1–D5 demos](Explorer/Week%2001/demos/README.md).
-- Week 02 (**HTML: Build Your First Web Page**) contains a [29-slide PPTX](Explorer/Week%2002/Code_with_Prof_Week_02_HTML_First_Web_Page.pptx), a [13-page reading PDF](Explorer/Week%2002/Code_with_Prof_Week_02_Student_Reading_Notes.pdf), the [HTML Tag Detective & Bug Doctor assignment guide](Explorer/Week%2002/assignment-guide-exp.md), the [My First Personal Web Page project brief](Explorer/Week%2002/project-brief-exp.md), two lab worksheets plus a commented starter HTML template in [`Explorer/Week 02/lab/`](Explorer/Week%2002/lab/README.md), and five browser-only [D1–D5 demos](Explorer/Week%2002/demos/README.md):
-  - D1: [`studyhub-xray.html`](Explorer/Week%2002/demos/d1-view-source-and-xray/studyhub-xray.html) — interactive HTML X-Ray & Raw HTML toggle.
-  - D2: [`index.html`](Explorer/Week%2002/demos/d2-html-tag-sandbox/index.html) — live HTML editor, preview, DOM tree visualizer, and `index.html` download.
-  - D3: [`bug-doctor.html`](Explorer/Week%2002/demos/d3-html-bug-doctor/bug-doctor.html) — interactive 5-patient HTML debugging clinic matching Assignment W02-EXP-A1.
-  - D4: [`index.html`](Explorer/Week%2002/demos/d4-studyhub-mini-site/index.html) and [`homework.html`](Explorer/Week%2002/demos/d4-studyhub-mini-site/homework.html) — pure-HTML multi-page StudyHub example demonstrating relative links and `#tips` fragment jumps.
-  - D5: [`README.md`](Explorer/Week%2002/demos/d5-accessibility-and-devtools/README.md) — browser DevTools Elements & 4-point accessibility check guide.
+- Week 02 (**HTML: Build Your First Web Page**) contains a [29-slide PPTX](Explorer/Week%2002/Code_with_Prof_Week_02_HTML_First_Web_Page.pptx), a [13-page reading PDF](Explorer/Week%2002/Code_with_Prof_Week_02_Student_Reading_Notes.pdf), the [HTML Tag Detective & Bug Doctor assignment guide](Explorer/Week%2002/assignment-guide-exp.md), the [My First Personal Web Page project brief](Explorer/Week%2002/project-brief-exp.md), two lab worksheets plus a commented starter HTML template in [`Explorer/Week 02/lab/`](Explorer/Week%2002/lab/README.md), and five browser-only [D1–D5 demos](Explorer/Week%2002/demos/README.md).
+- Week 03 (**CSS: Style & Design Your Web Page**) contains a [29-slide PPTX](Explorer/Week%2003/Code_with_Prof_Week_03_CSS_Style_Your_Web_Page.pptx), a [10-page reading PDF](Explorer/Week%2003/Code_with_Prof_Week_03_Student_Reading_Notes.pdf), the [CSS Box Detective & Style Doctor assignment guide](Explorer/Week%2003/assignment-guide-exp.md), the [Style My Personal Web Page project brief](Explorer/Week%2003/project-brief-exp.md), two lab worksheets plus linked starter HTML and CSS files in [`Explorer/Week 03/lab/`](Explorer/Week%2003/lab/README.md), and five browser-only [D1–D5 demos](Explorer/Week%2003/demos/README.md):
+  - D1: [`theme-switcher.html`](Explorer/Week%2003/demos/d1-same-html-different-css/theme-switcher.html) — switch 4 themes on identical StudyHub HTML.
+  - D2: [`index.html`](Explorer/Week%2003/demos/d2-css-style-studio/index.html) — live CSS editor, snippet buttons, preview, and `styles.css` download.
+  - D3: [`box-model.html`](Explorer/Week%2003/demos/d3-box-model-explorer/box-model.html) — interactive Box Model sliders and `content-box` vs `border-box` toggle.
+  - D4: [`style-doctor.html`](Explorer/Week%2003/demos/d4-css-style-doctor/style-doctor.html) — 5-patient interactive CSS debugging clinic matching Assignment W03-EXP-A1.
+  - D5: [`README.md`](Explorer/Week%2003/demos/d5-devtools-styles-and-contrast/README.md) — browser DevTools Styles, Computed Box Model, and WCAG contrast guide.
 - Week 01's `dns_lookup.py` and `tiny_server.py` remain in the repository as later previews. Do not run them for Week 01 verification.
-- The supplied logo variants and avatars are in [`assets/`](assets/). Main, Week 01, Week 02, and demo READMEs reference the logo. Both the Week 01 and Week 02 PDFs and PPTX decks use the supplied CodeWithProf branding and palette.
+- The supplied logo variants and avatars are in [`assets/`](assets/). Main, Week 01–03, and demo READMEs reference the logo. Weeks 01–03 PDFs and PPTX decks share the CodeWithProf branding and palette.
 
 ## Verification already done
 
-- All 26 course Markdown files (Weeks 01–02 and root/Explorer indexes) were checked for `owner: Salvaton Lloyd Stanley-Kemuel`, working local links, and valid relative image paths (0 errors).
-- Week 02's PDF was visually inspected across all 13 pages; Week 02's 29-slide PPTX archive passed ZIP integrity checks.
-- All 6 Week 02 HTML files (D1–D4 demos and the starter template) were smoke-tested in headless Chrome (`--dump-dom`) to confirm clean rendering and script initialization.
+- All 38 course Markdown files (Weeks 01–03 and root/Explorer indexes) were checked for `owner: Salvaton Lloyd Stanley-Kemuel`, working local links, and valid relative image paths (0 errors).
+- Week 03's PDF was visually inspected across all 10 pages; Week 03's 29-slide PPTX archive passed ZIP integrity checks.
+- All 5 Week 03 HTML files (D1–D4 demos and the linked starter page) were smoke-tested in headless Chrome (`--dump-dom`) to confirm clean rendering and interactive script initialization.
 - Week 01 Python demo scripts were not run.
 
 ## Known gaps and next steps
 
-- No Week 03–16 material is present yet (Week 02 slides and reading notes preview **Week 03: CSS — Style & Design Your Web Page**). When Week 03 arrives, create `Explorer/Week 03/README.md`, link every real file there, and update the root and Explorer indexes.
-- Visually open `Explorer/Week 02/Code_with_Prof_Week_02_HTML_First_Web_Page.pptx` in PowerPoint, LibreOffice, or WPS Office when convenient to spot-check font fallback and spacing on all 29 slides.
+- No Week 04–16 material is present yet (Week 03 slides and reading notes preview **Week 04: JavaScript — Make Your Web Page Interactive**). When Week 04 arrives, create `Explorer/Week 04/README.md`, link every real file there, and update the root and Explorer indexes.
+- Visually open the Week 02 and Week 03 PPTX files in PowerPoint, LibreOffice, or WPS Office when convenient to spot-check font fallback and spacing across all slides.
 - The Week 01 reading PDF mentions a separate *Student Practical Guide* that is not in this repository. The current assignment and lab files supply Week 01 practice; add and link the guide only if it becomes available.
 - If the Week 01 DNS browser activity is changed, verify that an actual participant can see an IP address on a network with access to Google Public DNS. Keep the `nslookup` alternative.
 - Recheck local links and owner values after future additions. Update this handoff with new work and unresolved items.

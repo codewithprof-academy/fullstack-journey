@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- First name or nickname only! -->
+  <title>Alex's Styled Explorer Page · StudyHub</title>
+  <!-- External stylesheet link: keeps styles.css in the same folder -->
+  <link rel="stylesheet" href="styles-starter.css">
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <header id="top" class="site-header">
+      <img src="../../../assets/cwp-logo-reversed-transparent-320w.png" alt="CodeWithProf logo" width="140">
+      <h1>Welcome to Alex's Explorer Page <span class="badge">Week 03</span></h1>
+      <p class="tagline">Styling my Week 02 HTML page with <strong>CSS colours, Box Model, and Flexbox</strong>.</p>
+
+      <nav aria-label="Page sections">
+        <ul class="nav-list">
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#goals">Favourites &amp; Goals</a></li>
+          <li><a href="#timetable">Weekly Study Plan</a></li>
+          <li><a href="#fun-fact">Fun Fact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="about" class="card">
+        <h2>About Me</h2>
+        <p>
+          Hi! I am <strong>Alex</strong> (a fictional StudyHub Explorer). In Week 02 I built the HTML skeleton
+          of this page. Now in Week 03, I linked an external <code>styles.css</code> file so it has a real visual identity!
+        </p>
+      </section>
+
+      <section id="goals" class="card">
+        <h2>My Favourites &amp; Bootcamp Goals</h2>
+        <div class="two-col">
+          <div>
+            <h3>Things I enjoy exploring</h3>
+            <ul>
+              <li>Choosing accessible colour palettes</li>
+              <li>Building horizontal Flexbox nav bars</li>
+              <li>Inspecting Box Model spacing in DevTools</li>
+            </ul>
+          </div>
+          <div>
+            <h3>My top 3 goals</h3>
+            <ol>
+              <li>Write clean, semantic HTML (Week 02 ✓).</li>
+              <li>Style my page with external CSS (Week 03).</li>
+              <li>Add JavaScript interactivity in Week 04!</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="timetable" class="card">
+        <h2>My Weekly StudyHub Plan</h2>
+        <table class="study-table">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>CSS Skill</th>
+              <th>Goal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Tuesday</td>
+              <td>Selectors &amp; Colours</td>
+              <td>Link styles.css and pick a 3-colour palette</td>
+            </tr>
+            <tr>
+              <td>Thursday</td>
+              <td>Box Model &amp; Flexbox</td>
+              <td>Build padded cards and a horizontal navbar</td>
+            </tr>
+            <tr>
+              <td>Saturday</td>
+              <td>Polish &amp; Contrast</td>
+              <td>Test hover effects and check accessibility</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="fun-fact" class="card">
+        <h2>CSS Fun Fact</h2>
+        <details>
+          <summary>Click to see why CSS uses “color” instead of “colour”</summary>
+          <p>
+            CSS property names were standardised using American English spelling (<code>color</code>,
+            <code>background-color</code>, <code>text-align: center</code>). Writing <code>colour</code>
+            will be ignored by the browser!
+          </p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Created by Alex · CodeWithProf Explorers Cohort 1 · <a href="#top">Back to top ↑</a></p>
+    </footer>
+  </div>
+
+</body>
+</html>

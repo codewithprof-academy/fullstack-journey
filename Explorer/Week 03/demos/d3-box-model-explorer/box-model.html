@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Box Model Explorer · Week 03 Demo D3</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #F7F9FC;
+      color: #172235;
+      line-height: 1.5;
+    }
+    header {
+      background: #092448;
+      color: #fff;
+      padding: .9rem 1.25rem;
+      border-bottom: 4px solid #DAA62F;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .6rem;
+    }
+    header h1 { margin: 0; font-size: 1.15rem; }
+    .pill {
+      background: #DAA62F;
+      color: #092448;
+      font-weight: 700;
+      padding: .3rem .8rem;
+      border-radius: 999px;
+      font-size: .88rem;
+    }
+    .grid {
+      max-width: 1120px;
+      margin: 1.25rem auto 2rem;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: #fff;
+      border: 1px solid #DEE5EF;
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      box-shadow: 0 2px 8px rgba(9, 36, 72, .05);
+    }
+    .card h2 { margin-top: 0; color: #0D2F5F; font-size: 1.1rem; }
+    .control { margin-bottom: .95rem; }
+    .control label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: .92rem;
+      margin-bottom: .25rem;
+    }
+    .control input[type="range"] { width: 100%; accent-color: #0D2F5F; }
+    .radio-row {
+      display: flex;
+      gap: .6rem;
+      margin: .5rem 0 1rem;
+    }
+    .radio-row label {
+      flex: 1;
+      border: 1px solid #DEE5EF;
+      border-radius: 6px;
+      padding: .45rem .6rem;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: .35rem;
+      background: #F7F9FC;
+    }
+    .btn-preset {
+      width: 100%;
+      font: inherit;
+      font-size: .88rem;
+      font-weight: 600;
+      background: #EEF3F8;
+      color: #0D2F5F;
+      border: 1px solid #DEE5EF;
+      border-radius: 6px;
+      padding: .5rem .75rem;
+      cursor: pointer;
+    }
+    .btn-preset:hover { background: #E0E8F2; }
+
+    /* Visual stage */
+    .stage {
+      min-height: 290px;
+      background: #FAFCFF;
+      border: 1px dashed #B9C8DC;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      overflow: auto;
+    }
+    .margin-layer {
+      background: rgba(245, 158, 11, 0.24);
+      border: 2px dashed #D97706;
+      display: inline-block;
+      position: relative;
+      transition: padding .12s ease;
+    }
+    .box-target {
+      background: #D1FAE5; /* Padding colour */
+      border-style: solid;
+      border-color: #DAA62F;
+      transition: all .12s ease;
+    }
+    .content-box {
+      background: #0D2F5F;
+      color: #FFFFFF;
+      text-align: center;
+      padding: 12px 8px;
+      font-weight: 700;
+      font-size: .92rem;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin: 1rem 0;
+      font-size: .84rem;
+    }
+    .swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      font-weight: 600;
+    }
+    .swatch i {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+    }
+
+    .math-box {
+      background: #EEF3F8;
+      border-left: 4px solid #0D2F5F;
+      padding: .75rem 1rem;
+      border-radius: 6px;
+      font-size: .94rem;
+      margin-bottom: 1rem;
+    }
+    pre {
+      margin: 0;
+      background: #0F1C30;
+      color: #F2F6FC;
+      padding: .85rem 1rem;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .86rem;
+      line-height: 1.5;
+      overflow-x: auto;
+    }
+    .footer-note { margin-top: 1rem; font-size: .88rem; color: #63738B; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Week 03 Demo D3 · Interactive CSS Box Model Explorer</h1>
+    <div class="pill" id="total-pill">Total Box Width: 290px</div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Adjust Box Model Layers</h2>
+
+      <div class="control">
+        <label for="w"><span>CSS Width</span><span id="w-val">240px</span></label>
+        <input id="w" type="range" min="140" max="340" value="240">
+      </div>
+      <div class="control">
+        <label for="p"><span>Padding (inner space)</span><span id="p-val">20px</span></label>
+        <input id="p" type="range" min="0" max="44" value="20">
+      </div>
+      <div class="control">
+        <label for="b"><span>Border thickness</span><span id="b-val">5px</span></label>
+        <input id="b" type="range" min="0" max="16" value="5">
+      </div>
+      <div class="control">
+        <label for="m"><span>Margin (outer space)</span><span id="m-val">15px</span></label>
+        <input id="m" type="range" min="0" max="44" value="15">
+      </div>
+      <div class="control">
+        <label for="r"><span>Border Radius (round corners)</span><span id="r-val">8px</span></label>
+        <input id="r" type="range" min="0" max="28" value="8">
+      </div>
+
+      <strong style="font-size:.9rem;color:#0D2F5F;">box-sizing mode:</strong>
+      <div class="radio-row">
+        <label><input type="radio" name="sizing" value="content-box" checked> content-box</label>
+        <label><input type="radio" name="sizing" value="border-box"> border-box</label>
+      </div>
+
+      <button type="button" class="btn-preset" id="lab-preset">Load Worksheet Preset (240 / 20 / 5 / 15)</button>
+      <p class="footer-note">
+        Need the worksheet? <a href="../../lab/css-box-detective-worksheet.md">W03-EXP-L1</a> ·
+        <a href="../README.md">Week 03 demos</a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Live Box Model Visualiser</h2>
+      <div class="stage">
+        <div class="margin-layer" id="margin-layer">
+          <div class="box-target" id="box-target">
+            <div class="content-box" id="content-box">StudyHub Card Content</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span class="swatch"><i style="background:#0D2F5F;"></i> Content</span>
+        <span class="swatch"><i style="background:#D1FAE5;border:1px solid #197B66;"></i> Padding (inside border)</span>
+        <span class="swatch"><i style="background:#DAA62F;"></i> Border</span>
+        <span class="swatch"><i style="background:rgba(245,158,11,0.35);border:1px dashed #D97706;"></i> Margin (outside border)</span>
+      </div>
+
+      <div class="math-box" id="math-box" aria-live="polite"></div>
+
+      <h3 style="margin:.2rem 0 .45rem;color:#0D2F5F;font-size:.98rem;">Generated CSS Rule</h3>
+      <pre id="css-out"></pre>
+    </section>
+  </main>
+
+  <script>
+    const inputs = {
+      w: document.getElementById("w"),
+      p: document.getElementById("p"),
+      b: document.getElementById("b"),
+      m: document.getElementById("m"),
+      r: document.getElementById("r"),
+    };
+    const marginLayer = document.getElementById("margin-layer");
+    const boxTarget = document.getElementById("box-target");
+    const contentBox = document.getElementById("content-box");
+    const mathBox = document.getElementById("math-box");
+    const cssOut = document.getElementById("css-out");
+    const totalPill = document.getElementById("total-pill");
+
+    function getSizing() {
+      return document.querySelector('input[name="sizing"]:checked').value;
+    }
+
+    function update() {
+      const w = Number(inputs.w.value);
+      const p = Number(inputs.p.value);
+      const b = Number(inputs.b.value);
+      const m = Number(inputs.m.value);
+      const r = Number(inputs.r.value);
+      const sizing = getSizing();
+
+      document.getElementById("w-val").textContent = w + "px";
+      document.getElementById("p-val").textContent = p + "px";
+      document.getElementById("b-val").textContent = b + "px";
+      document.getElementById("m-val").textContent = m + "px";
+      document.getElementById("r-val").textContent = r + "px";
+
+      marginLayer.style.padding = m + "px";
+      boxTarget.style.boxSizing = sizing;
+      boxTarget.style.width = w + "px";
+      boxTarget.style.padding = p + "px";
+      boxTarget.style.borderWidth = b + "px";
+      boxTarget.style.borderRadius = r + "px";
+
+      let totalBoxWidth, innerContentWidth, formula;
+      if (sizing === "content-box") {
+        innerContentWidth = w;
+        totalBoxWidth = w + (2 * p) + (2 * b);
+        formula = `<strong>content-box:</strong> Total Box Width = ${w}px (content) + ${2 * p}px (L+R padding) + ${2 * b}px (L+R border) = <strong>${totalBoxWidth}px</strong> (plus ${2 * m}px outer margin).`;
+      } else {
+        totalBoxWidth = w;
+        innerContentWidth = Math.max(0, w - (2 * p) - (2 * b));
+        formula = `<strong>border-box:</strong> Total Box Width stays locked at <strong>${totalBoxWidth}px</strong>! Content shrinks to ${innerContentWidth}px so padding (${2 * p}px) and border (${2 * b}px) fit inside.`;
+      }
+
+      contentBox.textContent = `Content (${innerContentWidth}px wide)`;
+      totalPill.textContent = `Total Box Width: ${totalBoxWidth}px`;
+      mathBox.innerHTML = formula;
+
+      cssOut.textContent = `.card {
+  box-sizing: ${sizing};
+  width: ${w}px;
+  padding: ${p}px;
+  border: ${b}px solid #DAA62F;
+  border-radius: ${r}px;
+  margin: ${m}px;
+}`;
+    }
+
+    Object.values(inputs).forEach(el => el.addEventListener("input", update));
+    document.querySelectorAll('input[name="sizing"]').forEach(el => el.addEventListener("change", update));
+    document.getElementById("lab-preset").addEventListener("click", () => {
+      inputs.w.value = 240;
+      inputs.p.value = 20;
+      inputs.b.value = 5;
+      inputs.m.value = 15;
+      inputs.r.value = 8;
+      document.querySelector('input[value="content-box"]').checked = true;
+      update();
+    });
+    update();
+  </script>
+</body>
+</html>

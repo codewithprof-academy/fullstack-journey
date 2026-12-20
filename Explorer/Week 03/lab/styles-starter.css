@@ -1,0 +1,185 @@
+/* ============================================================
+   Week 03 Project Starter Stylesheet (styles-starter.css)
+   CodeWithProf - Explorers Cohort 1
+   Tip: Change the colours in :root below to make this page yours!
+   ============================================================ */
+
+/* 1. Brand colour palette (CSS Custom Properties) */
+:root {
+  --brand-dark: #092448;
+  --brand-primary: #0D2F5F;
+  --accent-gold: #DAA62F;
+  --accent-teal: #197B66;
+  --page-bg: #F7F9FC;
+  --card-bg: #FFFFFF;
+  --text-main: #172235;
+  --text-muted: #5A6B82;
+  --border-soft: #DEE5EF;
+}
+
+/* 2. Global Box Model & Typography */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  background-color: var(--page-bg);
+  color: var(--text-main);
+}
+
+/* 3. Centred page container */
+.page-wrapper {
+  max-width: 880px;
+  margin: 24px auto;
+  padding: 0 18px;
+}
+
+/* 4. Header & Horizontal Flexbox Navigation */
+.site-header {
+  background-color: var(--brand-primary);
+  color: #FFFFFF;
+  padding: 24px;
+  border-radius: 12px;
+  border-bottom: 5px solid var(--accent-gold);
+  margin-bottom: 22px;
+}
+
+.site-header h1 {
+  margin: 10px 0 6px;
+  font-size: 1.85rem;
+}
+
+.tagline {
+  margin: 0 0 18px;
+  color: #E0E8F2;
+}
+
+.badge {
+  display: inline-block;
+  background-color: var(--accent-gold);
+  color: var(--brand-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nav-list a {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-list a:hover {
+  background-color: var(--accent-gold);
+  color: var(--brand-dark);
+}
+
+/* 5. Box Model Section Cards */
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-left: 5px solid var(--brand-primary);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(9, 36, 72, 0.05);
+}
+
+.card h2 {
+  margin-top: 0;
+  color: var(--brand-primary);
+}
+
+.card h3 {
+  color: var(--accent-teal);
+  margin-bottom: 6px;
+}
+
+/* Optional responsive two-column Flexbox layout inside a card */
+.two-col {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.two-col > div {
+  flex: 1 1 260px;
+}
+
+/* 6. Clean Data Table */
+.study-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+.study-table th,
+.study-table td {
+  border: 1px solid var(--border-soft);
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.study-table th {
+  background-color: var(--brand-primary);
+  color: #FFFFFF;
+}
+
+.study-table tbody tr:nth-child(even) {
+  background-color: #F4F7FB;
+}
+
+/* 7. Inline code & Details toggle */
+code {
+  background-color: #EEF3F8;
+  color: var(--brand-dark);
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-size: 0.92em;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--accent-teal);
+}
+
+/* 8. Footer */
+.site-footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  padding: 12px 0 24px;
+}
+
+.site-footer a {
+  color: var(--brand-primary);
+  font-weight: 600;
+}
+
+/*
+  AI Use Declaration:
+  I used AI for: None (replace this with how you used AI, if at all)
+  I understand and can explain every CSS rule in this file in my own words.
+*/
