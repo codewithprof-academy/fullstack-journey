@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML Tag Sandbox · Week 02 Demo D2</title>
+  <style>
+    :root {
+      --navy: #0D2F5F;
+      --navy-dark: #092448;
+      --gold: #DAA62F;
+      --teal: #197B66;
+      --bg: #F7F9FC;
+      --border: #DEE5EF;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: #172235;
+      line-height: 1.5;
+    }
+    header {
+      background: var(--navy-dark);
+      color: #fff;
+      padding: .85rem 1.25rem;
+      border-bottom: 4px solid var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .65rem;
+    }
+    header h1 { margin: 0 auto 0 0; font-size: 1.1rem; }
+    header button {
+      font: inherit;
+      font-size: .88rem;
+      font-weight: 600;
+      border: 0;
+      border-radius: 6px;
+      padding: .45rem .8rem;
+      cursor: pointer;
+    }
+    #download-btn { background: var(--gold); color: var(--navy-dark); }
+    #reset-btn { background: #E8EDF4; color: var(--navy-dark); }
+
+    .snippets {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: .55rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .45rem;
+    }
+    .snippets span { font-size: .85rem; font-weight: 700; color: var(--navy); margin-right: .25rem; }
+    .snippets button {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .82rem;
+      background: #EEF3F8;
+      color: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: .3rem .6rem;
+      cursor: pointer;
+    }
+    .snippets button:hover { background: #E0E8F2; }
+
+    .grid {
+      max-width: 1240px;
+      margin: 1rem auto;
+      padding: 0 1rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 8px rgba(9, 36, 72, .05);
+    }
+    .panel-head {
+      background: var(--navy);
+      color: #fff;
+      padding: .5rem .85rem;
+      font-size: .9rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .panel-head small { color: #FFD773; font-weight: 500; }
+    textarea {
+      width: 100%;
+      min-height: 360px;
+      flex: 1;
+      border: 0;
+      padding: .9rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .94rem;
+      line-height: 1.5;
+      background: #0F1C30;
+      color: #F2F6FC;
+      resize: vertical;
+      tab-size: 2;
+    }
+    iframe {
+      width: 100%;
+      min-height: 360px;
+      flex: 1;
+      border: 0;
+      background: #fff;
+    }
+    .tree-wrap {
+      max-width: 1240px;
+      margin: 0 auto 2rem;
+      padding: 0 1rem;
+    }
+    .tree-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    #dom-tree {
+      margin: 0;
+      padding: .9rem 1.1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .86rem;
+      color: var(--navy-dark);
+      background: #FAFCFF;
+      white-space: pre-wrap;
+      max-height: 240px;
+      overflow: auto;
+    }
+    .footer-bar {
+      max-width: 1240px;
+      margin: 0 auto 1.5rem;
+      padding: 0 1rem;
+      font-size: .9rem;
+      color: #63738B;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Week 02 Demo D2 · HTML Tag Sandbox</h1>
+    <button type="button" id="reset-btn">Reset Example</button>
+    <button type="button" id="download-btn">Download index.html</button>
+  </header>
+
+  <div class="snippets" aria-label="Insert HTML snippets">
+    <span>Insert snippet:</span>
+    <button type="button" data-snippet="<h2>New Section</h2>&#10;<p>Write your paragraph here.</p>">+ Heading &amp; Paragraph</button>
+    <button type="button" data-snippet="<ul>&#10;  <li>First item</li>&#10;  <li>Second item</li>&#10;</ul>">+ Bullet List (&lt;ul&gt;)</button>
+    <button type="button" data-snippet="<ol>&#10;  <li>Step one</li>&#10;  <li>Step two</li>&#10;</ol>">+ Numbered List (&lt;ol&gt;)</button>
+    <button type="button" data-snippet='<p><a href="https://example.com" target="_blank" rel="noopener noreferrer">Open Example Website</a></p>'>+ Link (&lt;a&gt;)</button>
+    <button type="button" data-snippet='<table border="1" cellpadding="6">&#10;  <thead><tr><th>Day</th><th>Topic</th></tr></thead>&#10;  <tbody><tr><td>Tuesday</td><td>HTML</td></tr></tbody>&#10;</table>'>+ Table (&lt;table&gt;)</button>
+    <button type="button" data-snippet="<details>&#10;  <summary>Click for a secret tip</summary>&#10;  <p>HTML builds the skeleton of every web page!</p>&#10;</details>">+ Toggle (&lt;details&gt;)</button>
+  </div>
+
+  <div class="grid">
+    <section class="panel">
+      <div class="panel-head">
+        <span>Your HTML Code (&lt;body&gt; content)</span>
+        <small>Type HTML here</small>
+      </div>
+      <textarea id="editor" spellcheck="false" aria-label="HTML code editor"></textarea>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <span>Live Browser Preview</span>
+        <small>Updates as you type</small>
+      </div>
+      <iframe id="preview" title="Live HTML preview" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>
+    </section>
+  </div>
+
+  <div class="tree-wrap">
+    <section class="tree-box">
+      <div class="panel-head">
+        <span>Live DOM Tree (How the browser sees your nested tags)</span>
+        <small id="tag-count">0 elements</small>
+      </div>
+      <pre id="dom-tree" aria-live="polite"></pre>
+    </section>
+  </div>
+
+  <div class="footer-bar">
+    Tip: Use first names or nicknames only when building pages. · <a href="../README.md">Back to Week 02 demos</a>
+  </div>
+
+  <script>
+    const STARTER = `<header>
+  <h1>Welcome to StudyHub!</h1>
+  <p>This is my <strong>first</strong> live <em>HTML</em> experiment.</p>
+</header>
+
+<main>
+  <section id="topics">
+    <h2>What I am learning in Week 02</h2>
+    <ul>
+      <li>Opening and closing tags</li>
+      <li>Attributes like href and alt</li>
+      <li>Semantic landmarks like &lt;header&gt; and &lt;main&gt;</li>
+    </ul>
+  </section>
+
+  <section id="next">
+    <h2>Next Steps</h2>
+    <ol>
+      <li>Try changing &lt;ul&gt; to &lt;ol&gt; above.</li>
+      <li>Add a new section with the buttons at the top.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p>Built by an Explorer in Week 02.</p>
+</footer>`;
+
+    const editor = document.getElementById("editor");
+    const preview = document.getElementById("preview");
+    const domTree = document.getElementById("dom-tree");
+    const tagCount = document.getElementById("tag-count");
+
+    function buildFullHtml(bodyCode) {
+      return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My First HTML Page</title>
+</head>
+<body>
+${bodyCode}
+</body>
+</html>`;
+    }
+
+    function renderTree(node, depth = 0) {
+      let lines = [];
+      let count = 0;
+      const indent = "  ".repeat(depth);
+      for (const child of node.children) {
+        count += 1;
+        const tag = child.tagName.toLowerCase();
+        const attrList = Array.from(child.attributes)
+          .map(a => `${a.name}="${a.value}"`)
+          .join(" ");
+        const attrPart = attrList ? ` ${attrList}` : "";
+        let textHint = "";
+        if (child.children.length === 0) {
+          const txt = child.textContent.trim().replace(/\s+/g, " ");
+          if (txt) textHint = ` → "${txt.length > 36 ? txt.slice(0, 33) + "..." : txt}"`;
+        }
+        lines.push(`${indent}└─ <${tag}${attrPart}>${textHint}`);
+        const sub = renderTree(child, depth + 1);
+        lines = lines.concat(sub.lines);
+        count += sub.count;
+      }
+      return { lines, count };
+    }
+
+    function update() {
+      const code = editor.value;
+      preview.srcdoc = buildFullHtml(code);
+      const doc = new DOMParser().parseFromString(buildFullHtml(code), "text/html");
+      const { lines, count } = renderTree(doc.body, 0);
+      domTree.textContent = "<body>\n" + (lines.length ? lines.join("\n") : "  (empty — type an HTML tag above!)");
+      tagCount.textContent = `${count} element${count === 1 ? "" : "s"}`;
+    }
+
+    document.querySelectorAll(".snippets button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const snippet = btn.dataset.snippet;
+        const start = editor.selectionStart;
+        const end = editor.selectionEnd;
+        const before = editor.value.slice(0, start);
+        const after = editor.value.slice(end);
+        editor.value = before + (before && !before.endsWith("\n") ? "\n" : "") + snippet + "\n" + after;
+        editor.focus();
+        update();
+      });
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      editor.value = STARTER;
+      update();
+    });
+
+    document.getElementById("download-btn").addEventListener("click", () => {
+      const blob = new Blob([buildFullHtml(editor.value)], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    editor.addEventListener("input", update);
+    editor.value = STARTER;
+    update();
+  </script>
+</body>
+</html>

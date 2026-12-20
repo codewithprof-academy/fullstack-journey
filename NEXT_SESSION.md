@@ -1,6 +1,6 @@
 # Next session handoff
 
-Updated: 2026-10-11
+Updated: 2026-12-20
 
 Start with [`AGENTS.md`](AGENTS.md), then inspect the current files before editing. This handoff preserves the decisions from the current session; it is not a substitute for checking the repository.
 
@@ -10,34 +10,40 @@ Start with [`AGENTS.md`](AGENTS.md), then inspect the current files before editi
 - Use the full brand name **CodeWithProf - NextGen Web, Cloud & AI Engineering Bootcamp - (Explorers) Cohort 1** and **Explorers ages 9–14**.
 - Use `Salvaton Lloyd Stanley-Kemuel` as the owner in course Markdown frontmatter.
 - Use the logos in `assets/` in READMEs and, where useful, the slides and PDF.
-- Make demos practical for participants. Week 01 must not depend on running Python scripts or using them for tests. D3 should visibly show an IP address through a non-Python activity.
+- Make demos practical for participants. Week 01 and Week 02 must not depend on running Python scripts or installs. Week 01 D3 visibly shows an IP address through a non-Python activity; Week 02 activities run offline in a browser.
 
 ## Current structure and materials
 
-- [`README.md`](README.md) → [`Explorer/README.md`](Explorer/README.md) → [`Explorer/Week 01/README.md`](Explorer/Week%2001/README.md) provide the main navigation. The root index reserves Weeks 02–16 for future material.
+- [`README.md`](README.md) → [`Explorer/README.md`](Explorer/README.md) → [`Explorer/Week 01/README.md`](Explorer/Week%2001/README.md) and [`Explorer/Week 02/README.md`](Explorer/Week%2002/README.md) provide the main navigation. The root index reserves Weeks 03–16 for future material.
 - Week 01 contains a [30-slide PPTX](Explorer/Week%2001/Code_with_Prof_Week_01_Fullstack_Journey.pptx), a [13-page reading PDF](Explorer/Week%2001/Code_with_Prof_Week_01_Student_Reading_Notes.pdf), assignment and project guides, two lab worksheets, and [D1–D5 demos](Explorer/Week%2001/demos/README.md).
-- D2 is a browser URL Explorer. D3's browser [`dns-explorer.html`](Explorer/Week%2001/demos/d3-dns-lookup/dns-explorer.html) uses Google Public DNS over HTTPS to display IPv4/IPv6 answers; the demo README also gives a terminal `nslookup` route. D4 has an offline browser server conversation simulation. D5 uses browser developer tools, with `curl` optional.
-- `dns_lookup.py` and `tiny_server.py` remain in the repository as later previews. Do not run them for Week 01 verification.
-- The supplied logo variants and avatars are in [`assets/`](assets/). Main and demo READMEs reference the logo. The PDF cover and PPTX title use the supplied branding; the deck's age range and DNS activity were updated.
+- Week 02 (**HTML: Build Your First Web Page**) contains a [29-slide PPTX](Explorer/Week%2002/Code_with_Prof_Week_02_HTML_First_Web_Page.pptx), a [13-page reading PDF](Explorer/Week%2002/Code_with_Prof_Week_02_Student_Reading_Notes.pdf), the [HTML Tag Detective & Bug Doctor assignment guide](Explorer/Week%2002/assignment-guide-exp.md), the [My First Personal Web Page project brief](Explorer/Week%2002/project-brief-exp.md), two lab worksheets plus a commented starter HTML template in [`Explorer/Week 02/lab/`](Explorer/Week%2002/lab/README.md), and five browser-only [D1–D5 demos](Explorer/Week%2002/demos/README.md):
+  - D1: [`studyhub-xray.html`](Explorer/Week%2002/demos/d1-view-source-and-xray/studyhub-xray.html) — interactive HTML X-Ray & Raw HTML toggle.
+  - D2: [`index.html`](Explorer/Week%2002/demos/d2-html-tag-sandbox/index.html) — live HTML editor, preview, DOM tree visualizer, and `index.html` download.
+  - D3: [`bug-doctor.html`](Explorer/Week%2002/demos/d3-html-bug-doctor/bug-doctor.html) — interactive 5-patient HTML debugging clinic matching Assignment W02-EXP-A1.
+  - D4: [`index.html`](Explorer/Week%2002/demos/d4-studyhub-mini-site/index.html) and [`homework.html`](Explorer/Week%2002/demos/d4-studyhub-mini-site/homework.html) — pure-HTML multi-page StudyHub example demonstrating relative links and `#tips` fragment jumps.
+  - D5: [`README.md`](Explorer/Week%2002/demos/d5-accessibility-and-devtools/README.md) — browser DevTools Elements & 4-point accessibility check guide.
+- Week 01's `dns_lookup.py` and `tiny_server.py` remain in the repository as later previews. Do not run them for Week 01 verification.
+- The supplied logo variants and avatars are in [`assets/`](assets/). Main, Week 01, Week 02, and demo READMEs reference the logo. Both the Week 01 and Week 02 PDFs and PPTX decks use the supplied CodeWithProf branding and palette.
 
 ## Verification already done
 
-- All 14 course Markdown files present before this handoff had the intended owner and working local links/image paths.
-- The PDF was checked as 13 pages; the PPTX archive was checked for integrity and its title slide was visually inspected in WPS Office.
-- The live DNS A and AAAA lookup approach was checked against Google Public DNS documentation and live responses. The local browser UI was not verified in a browser session.
-- Python demo scripts were not run.
+- All 26 course Markdown files (Weeks 01–02 and root/Explorer indexes) were checked for `owner: Salvaton Lloyd Stanley-Kemuel`, working local links, and valid relative image paths (0 errors).
+- Week 02's PDF was visually inspected across all 13 pages; Week 02's 29-slide PPTX archive passed ZIP integrity checks.
+- All 6 Week 02 HTML files (D1–D4 demos and the starter template) were smoke-tested in headless Chrome (`--dump-dom`) to confirm clean rendering and script initialization.
+- Week 01 Python demo scripts were not run.
 
 ## Known gaps and next steps
 
-- No Week 02–16 material is present. When it arrives, create `Explorer/Week NN/README.md`, link every real file there, and update the root and Explorer indexes.
-- The reading PDF mentions a separate *Student Practical Guide* that is not in this repository. The current assignment and lab files supply Week 01 practice; add and link the guide only if it becomes available.
-- If the DNS browser activity is changed, verify that an actual participant can see an IP address on a network with access to Google Public DNS. Keep the `nslookup` alternative.
+- No Week 03–16 material is present yet (Week 02 slides and reading notes preview **Week 03: CSS — Style & Design Your Web Page**). When Week 03 arrives, create `Explorer/Week 03/README.md`, link every real file there, and update the root and Explorer indexes.
+- Visually open `Explorer/Week 02/Code_with_Prof_Week_02_HTML_First_Web_Page.pptx` in PowerPoint, LibreOffice, or WPS Office when convenient to spot-check font fallback and spacing on all 29 slides.
+- The Week 01 reading PDF mentions a separate *Student Practical Guide* that is not in this repository. The current assignment and lab files supply Week 01 practice; add and link the guide only if it becomes available.
+- If the Week 01 DNS browser activity is changed, verify that an actual participant can see an IP address on a network with access to Google Public DNS. Keep the `nslookup` alternative.
 - Recheck local links and owner values after future additions. Update this handoff with new work and unresolved items.
 - Keep the learner-facing READMEs focused on how to use the course. Put file-maintenance instructions in `AGENTS.md` or this handoff instead of the public course guides.
 
 ## Git and session continuity
 
-This folder is a Git repository on `main`, tracking `origin/main` at `https://github.com/codewithprof-academy/fullstack-journey.git`. The initial course-materials commit was pushed. Keep course materials, supplied assets, and agent handoff files tracked; `.gitignore` excludes generated graph data, local caches, and temporary files. Check `git status` before future changes.
+This folder is a Git repository on `main`, tracking `origin/main` at `https://github.com/codewithprof-academy/fullstack-journey.git`. Keep course materials, supplied assets, and agent handoff files tracked; `.gitignore` excludes generated graph data, local caches, and temporary files. Check `git status` before future changes.
 
 To resume the requested Codex session from a terminal in this repository, run:
 

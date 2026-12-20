@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyHub HTML X-Ray · Week 02 Demo D1</title>
+  <style id="page-theme">
+    :root {
+      --navy: #0D2F5F;
+      --navy-dark: #092448;
+      --gold: #DAA62F;
+      --teal: #197B66;
+      --bg: #F7F9FC;
+      --border: #DEE5EF;
+      --slate: #63738B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: #172235;
+      line-height: 1.55;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--navy-dark);
+      color: #fff;
+      padding: .75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .65rem;
+      border-bottom: 4px solid var(--gold);
+    }
+    .toolbar strong { font-size: 1rem; margin-right: auto; }
+    .toolbar button {
+      font: inherit;
+      font-size: .92rem;
+      font-weight: 600;
+      border: 0;
+      border-radius: 6px;
+      padding: .5rem .9rem;
+      cursor: pointer;
+    }
+    #toggle-xray { background: var(--gold); color: var(--navy-dark); }
+    #toggle-xray[aria-pressed="true"] { background: #197B66; color: #fff; }
+    #toggle-raw { background: #E8EDF4; color: var(--navy-dark); }
+    .workspace {
+      max-width: 1120px;
+      margin: 1.25rem auto;
+      padding: 0 1rem 2rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(270px, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    .canvas-shell {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(9, 36, 72, .06);
+    }
+    .browser-bar {
+      background: #E8EDF4;
+      padding: .5rem .85rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .85rem;
+      color: var(--navy);
+      border-bottom: 1px solid var(--border);
+    }
+    #studyhub-canvas { padding: 1.25rem 1.5rem; }
+
+    /* Styled StudyHub look (toggled off in Raw HTML Mode) */
+    #studyhub-canvas:not(.raw-mode) header {
+      background: var(--navy);
+      color: #fff;
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+    #studyhub-canvas:not(.raw-mode) header h1 { margin: 0 0 .25rem; font-size: 1.55rem; }
+    #studyhub-canvas:not(.raw-mode) header p { margin: 0 0 .75rem; color: #E0E8F2; }
+    #studyhub-canvas:not(.raw-mode) nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: .65rem;
+      flex-wrap: wrap;
+    }
+    #studyhub-canvas:not(.raw-mode) nav a {
+      display: inline-block;
+      background: rgba(255,255,255,.14);
+      color: #fff;
+      text-decoration: none;
+      padding: .3rem .7rem;
+      border-radius: 5px;
+      font-size: .9rem;
+    }
+    #studyhub-canvas:not(.raw-mode) section {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1rem;
+    }
+    #studyhub-canvas:not(.raw-mode) h2 { margin-top: 0; color: var(--navy); font-size: 1.2rem; }
+    #studyhub-canvas:not(.raw-mode) table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+    }
+    #studyhub-canvas:not(.raw-mode) th,
+    #studyhub-canvas:not(.raw-mode) td {
+      border: 1px solid var(--border);
+      padding: .45rem .65rem;
+      text-align: left;
+    }
+    #studyhub-canvas:not(.raw-mode) th {
+      background: var(--navy);
+      color: #fff;
+    }
+    #studyhub-canvas:not(.raw-mode) footer {
+      font-size: .88rem;
+      color: var(--slate);
+      border-top: 1px solid var(--border);
+      padding-top: .75rem;
+    }
+    #studyhub-canvas.raw-mode {
+      font-family: Georgia, "Times New Roman", serif;
+      color: #000;
+      background: #fff;
+    }
+    #studyhub-canvas.raw-mode a { color: #0000EE; text-decoration: underline; }
+
+    /* X-Ray mode outlines */
+    .xray-active [data-inspect] {
+      position: relative;
+      outline: 2px dashed #197B66;
+      outline-offset: 2px;
+      cursor: pointer;
+    }
+    .xray-active header[data-inspect],
+    .xray-active nav[data-inspect],
+    .xray-active main[data-inspect],
+    .xray-active section[data-inspect],
+    .xray-active footer[data-inspect] {
+      outline: 2px solid #DAA62F;
+      padding-top: 1.6rem !important;
+      margin-top: .6rem;
+    }
+    .xray-active [data-inspect]::before {
+      content: "<" attr(data-tag) ">";
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      background: #197B66;
+      color: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .7rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+      pointer-events: none;
+      line-height: 1.2;
+    }
+    .xray-active header[data-inspect]::before,
+    .xray-active nav[data-inspect]::before,
+    .xray-active main[data-inspect]::before,
+    .xray-active section[data-inspect]::before,
+    .xray-active footer[data-inspect]::before {
+      background: #0D2F5F;
+      color: #FFD773;
+    }
+    .xray-selected {
+      box-shadow: 0 0 0 3px #DAA62F !important;
+    }
+
+    /* Inspector Sidebar */
+    .inspector {
+      position: sticky;
+      top: 4.5rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      box-shadow: 0 2px 10px rgba(9, 36, 72, .06);
+    }
+    .inspector h2 { margin: 0 0 .5rem; font-size: 1.1rem; color: var(--navy); }
+    .tag-pill {
+      display: inline-block;
+      background: var(--navy);
+      color: #FFD773;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1rem;
+      padding: .25rem .6rem;
+      border-radius: 5px;
+      margin-bottom: .6rem;
+    }
+    .code-box {
+      background: #092448;
+      color: #F7F9FC;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .83rem;
+      padding: .75rem;
+      border-radius: 6px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin: .5rem 0 .85rem;
+    }
+    .legend {
+      display: flex;
+      gap: .6rem;
+      flex-wrap: wrap;
+      font-size: .82rem;
+      margin-top: .75rem;
+      padding-top: .75rem;
+      border-top: 1px solid var(--border);
+    }
+    .badge-sem { background: #0D2F5F; color: #FFD773; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+    .badge-con { background: #197B66; color: #fff; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+    .back-link { margin-top: 1rem; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <strong>Week 02 Demo D1 · StudyHub HTML X-Ray</strong>
+    <button type="button" id="toggle-xray" aria-pressed="false">Turn HTML X-Ray Mode ON</button>
+    <button type="button" id="toggle-raw" aria-pressed="false">Hide CSS (Raw HTML View)</button>
+  </div>
+
+  <div class="workspace">
+    <div class="canvas-shell">
+      <div class="browser-bar">https://www.studyhub.example/homework</div>
+
+      <div id="studyhub-canvas">
+        <header data-inspect data-tag="header" data-job="Semantic landmark for the top banner of a page (logo, title, and navigation).">
+          <h1 data-inspect data-tag="h1" data-job="Main page heading. Use only ONE &lt;h1&gt; per page so browsers and screen readers know the main topic.">StudyHub Homework Board</h1>
+          <p data-inspect data-tag="p" data-job="Paragraph element for ordinary blocks of text.">Welcome back, Explorer! Check your tasks and open revision guides below.</p>
+          <nav data-inspect data-tag="nav" data-job="Semantic landmark that groups the main navigation links." aria-label="StudyHub navigation">
+            <ul data-inspect data-tag="ul" data-job="Unordered (bulleted) list. Every item inside must be an &lt;li&gt; element.">
+              <li data-inspect data-tag="li" data-job="One single item inside a &lt;ul&gt; or &lt;ol&gt; list."><a data-inspect data-tag="a" data-job="Anchor (hyperlink) element. Its href attribute tells the browser where to jump." href="#tasks">This Week's Tasks</a></li>
+              <li data-inspect data-tag="li" data-job="One single item inside a &lt;ul&gt; or &lt;ol&gt; list."><a data-inspect data-tag="a" data-job="Anchor (hyperlink) element using a #fragment to jump to the timetable section." href="#timetable">Timetable</a></li>
+              <li data-inspect data-tag="li" data-job="One single item inside a &lt;ul&gt; or &lt;ol&gt; list."><a data-inspect data-tag="a" data-job="Anchor (hyperlink) pointing to a safe external learning guide." href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener noreferrer">HTML Reference</a></li>
+            </ul>
+          </nav>
+        </header>
+
+        <main data-inspect data-tag="main" data-job="Semantic landmark holding the unique main content of the page (one per page).">
+          <section id="tasks" data-inspect data-tag="section" data-job="Groups related content under its own heading (like a chapter in a book).">
+            <h2 data-inspect data-tag="h2" data-job="Section subheading — one level below &lt;h1&gt;.">This Week's Tasks</h2>
+            <p data-inspect data-tag="p" data-job="Paragraph containing inline emphasis tags like &lt;strong&gt; and &lt;em&gt;.">
+              Complete <strong data-inspect data-tag="strong" data-job="Marks text with strong importance (shown bold by browsers and emphasised by screen readers).">both tasks</strong> before
+              <em data-inspect data-tag="em" data-job="Marks emphasised text (usually shown in italics).">Friday afternoon</em>.
+            </p>
+            <img
+              data-inspect
+              data-tag="img"
+              data-job="Void (empty) element that displays an image. Needs src (where the picture is) and alt (description for accessibility)."
+              src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='74' viewBox='0 0 220 74'%3E%3Crect width='220' height='74' rx='10' fill='%230D2F5F'/%3E%3Ccircle cx='38' cy='37' r='22' fill='%23DAA62F'/%3E%3Ctext x='38' y='44' text-anchor='middle' font-size='22' font-family='sans-serif' fill='%23092448'%3E%26lt;/%26gt;%3C/text%3E%3Ctext x='72' y='34' font-size='15' font-weight='bold' font-family='sans-serif' fill='%23FFFFFF'%3EStudyHub Owl%3C/text%3E%3Ctext x='72' y='53' font-size='11' font-family='sans-serif' fill='%23E0E8F2'%3EHTML Explorer Mascot%3C/text%3E%3C/svg%3E"
+              alt="StudyHub Owl HTML Explorer mascot badge"
+              width="220"
+              height="74"
+            >
+            <ol data-inspect data-tag="ol" data-job="Ordered (numbered) list — used when the step order matters.">
+              <li data-inspect data-tag="li" data-job="Step 1 inside an ordered list.">Inspect tags in StudyHub HTML X-Ray.</li>
+              <li data-inspect data-tag="li" data-job="Step 2 inside an ordered list.">Fix all five broken snippets in HTML Bug Doctor.</li>
+            </ol>
+          </section>
+
+          <section id="timetable" data-inspect data-tag="section" data-job="Groups the homework timetable under its own &lt;h2&gt; heading.">
+            <h2 data-inspect data-tag="h2" data-job="Section subheading for the timetable.">Weekly Revision Timetable</h2>
+            <table data-inspect data-tag="table" data-job="Displays structured rows and columns of data using &lt;thead&gt;, &lt;tbody&gt;, &lt;tr&gt;, &lt;th&gt;, and &lt;td&gt;." border="1" cellpadding="6">
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Subject</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Tuesday</td>
+                  <td>HTML Structure</td>
+                  <td>In progress</td>
+                </tr>
+                <tr>
+                  <td>Thursday</td>
+                  <td>Bug Doctor Lab</td>
+                  <td>Upcoming</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </main>
+
+        <footer data-inspect data-tag="footer" data-job="Semantic landmark for bottom page notes, credits, or back-to-top links.">
+          <p data-inspect data-tag="p" data-job="Footer paragraph with fictional StudyHub credits.">StudyHub (fictional classroom platform) · CodeWithProf Explorers Cohort 1</p>
+        </footer>
+      </div>
+    </div>
+
+    <aside class="inspector" aria-live="polite">
+      <h2>HTML Inspector</h2>
+      <div id="insp-tag" class="tag-pill">Click any element</div>
+      <p id="insp-job">Turn on <strong>HTML X-Ray Mode</strong> and click any box on the StudyHub page to see its HTML tag, attributes, and purpose.</p>
+      <strong>HTML Tag Snippet:</strong>
+      <pre id="insp-code" class="code-box">&lt;!-- Click an element on the left --&gt;</pre>
+      <div class="legend">
+        <span class="badge-sem">Navy = Semantic landmark</span>
+        <span class="badge-con">Teal = Content element</span>
+      </div>
+      <p class="back-link"><a href="../README.md">Back to Week 02 demos</a></p>
+    </aside>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("studyhub-canvas");
+    const xrayBtn = document.getElementById("toggle-xray");
+    const rawBtn = document.getElementById("toggle-raw");
+    const inspTag = document.getElementById("insp-tag");
+    const inspJob = document.getElementById("insp-job");
+    const inspCode = document.getElementById("insp-code");
+
+    function describeSnippet(el) {
+      const tag = el.tagName.toLowerCase();
+      const attrs = Array.from(el.attributes)
+        .filter(a => !a.name.startsWith("data-") && a.name !== "class")
+        .map(a => {
+          const val = a.value.length > 42 ? a.value.slice(0, 39) + "..." : a.value;
+          return `${a.name}="${val}"`;
+        });
+      const open = attrs.length ? `<${tag} ${attrs.join(" ")}>` : `<${tag}>`;
+      const voidTags = new Set(["img", "br", "hr", "meta", "input"]);
+      if (voidTags.has(tag)) return open + "\n<!-- Void element: no closing tag! -->";
+      const text = el.textContent.trim().replace(/\s+/g, " ");
+      const preview = text.length > 52 ? text.slice(0, 49) + "..." : text;
+      return `${open}\n  ${preview}\n</${tag}>`;
+    }
+
+    xrayBtn.addEventListener("click", () => {
+      const on = canvas.classList.toggle("xray-active");
+      xrayBtn.setAttribute("aria-pressed", String(on));
+      xrayBtn.textContent = on ? "Turn HTML X-Ray Mode OFF" : "Turn HTML X-Ray Mode ON";
+    });
+
+    rawBtn.addEventListener("click", () => {
+      const raw = canvas.classList.toggle("raw-mode");
+      rawBtn.setAttribute("aria-pressed", String(raw));
+      rawBtn.textContent = raw ? "Restore StudyHub Styling" : "Hide CSS (Raw HTML View)";
+    });
+
+    canvas.addEventListener("click", event => {
+      const target = event.target.closest("[data-inspect]");
+      if (!target) return;
+      if (canvas.classList.contains("xray-active") && target.tagName === "A") {
+        event.preventDefault();
+      }
+      canvas.querySelectorAll(".xray-selected").forEach(el => el.classList.remove("xray-selected"));
+      target.classList.add("xray-selected");
+      const tag = target.dataset.tag;
+      inspTag.textContent = `<${tag}>`;
+      inspJob.textContent = target.dataset.job;
+      inspCode.textContent = describeSnippet(target);
+    });
+  </script>
+</body>
+</html>

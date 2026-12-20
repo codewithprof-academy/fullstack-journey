@@ -16,9 +16,10 @@ Welcome to the **Explorers** learning journey for ages **9–14**. Over 16 weeks
 | Week | Topic | Materials |
 | --- | --- | --- |
 | 01 | Welcome to technology and how the internet works | [Open Week 01](Explorer/Week%2001/README.md) |
-| 02–16 | More topics to come | Materials will appear here as each week begins |
+| 02 | HTML: Build your first web page | [Open Week 02](Explorer/Week%2002/README.md) |
+| 03–16 | More topics to come | Materials will appear here as each week begins |
 
-Start with the [Explorer track](Explorer/README.md) to see the learning path. Week 01 introduces software engineering, technology roles, DNS, URLs, HTTP, APIs, cloud computing, and safe use of AI. Activities use a fictional learning site called StudyHub throughout.
+Start with the [Explorer track](Explorer/README.md) to see the learning path. Week 01 introduces software engineering, technology roles, DNS, URLs, HTTP, APIs, cloud computing, and safe use of AI. Week 02 builds your first real web page with semantic HTML, links, images, tables, accessibility, and debugging. Activities use a fictional learning site called StudyHub throughout.
 
 ## How to use the weekly materials
 
